@@ -9,8 +9,20 @@
     <!-- Exact alarm permission -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    
+    <queries>
+    <intent>
+        <action android:name="android.intent.action.DIAL" />
+        <data android:scheme="tel" />
+    </intent>
+    <intent>
+        <action android:name="android.intent.action.SEND" />
+        <data android:mimeType="text/plain" />
+    </intent>
+</queries>
+  
     <application
-        android:label="mediassist"
+        android:label="MediAssist"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 

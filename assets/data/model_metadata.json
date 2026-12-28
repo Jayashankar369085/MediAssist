@@ -1,0 +1,24 @@
+{
+  "modelVersion": "symptom-mlp-256-128-group-split-v2",
+  "trainedAt": "2026-10-19T19:34:08+00:00",
+  "featureCount": 230,
+  "classCount": 100,
+  "temperature": 1.037941,
+  "lowConfidenceThreshold": 0.4,
+  "minimumMargin": 0.1,
+  "architecture": [
+    256,
+    128
+  ],
+  "datasetSha256": "d45fef4cf73c531725012dcc3e542ddee0c0826947b842519244ccc48d8e31e2",
+  "splitProtocol": "group-aware by unique symptom pattern, stratified by dominant label; test held out from training and calibration",
+  "testMetrics": {
+    "accuracy": 0.8971571906354515,
+    "balanced_accuracy": 0.8985255827296454,
+    "macro_f1": 0.896722422002056,
+    "weighted_f1": 0.897947197823226,
+    "top3_accuracy": 0.985855629877369,
+    "nll": 0.1950243015812494,
+    "ece_10bin": 0.01980566037581946
+  }
+}

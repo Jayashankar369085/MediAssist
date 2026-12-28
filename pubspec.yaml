@@ -1,5 +1,5 @@
 name: mediassist
-description: "A new Flutter project."
+description: "MediAssist health assistant app: symptoms, prescriptions, reminders, appointments and Medical ID."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -29,8 +29,10 @@ dependencies:
 
   # Utilities
   image_picker: ^1.1.2
-  http: ^1.2.1
+  http: ^1.6.0
   collection: ^1.18.0
+  url_launcher: ^6.3.3
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

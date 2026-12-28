@@ -1,0 +1,3 @@
+[submodule "mediassist_backend"]
+	path = mediassist_backend
+	url = https://github.com/Jayashankar369085/mediassist_backend.git

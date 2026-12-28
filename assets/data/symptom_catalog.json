@@ -1,0 +1,2976 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-19T19:12:33+00:00",
+  "featureCount": 230,
+  "aliasCount": 292,
+  "categories": [
+    "General & systemic",
+    "Respiratory",
+    "Digestive",
+    "Heart & circulation",
+    "Neurological",
+    "Musculoskeletal",
+    "Skin",
+    "Urinary & kidney",
+    "Women's health",
+    "Men's health",
+    "Pregnancy",
+    "Ear, nose & throat",
+    "Eyes",
+    "Mouth & dental",
+    "Mental health & sleep",
+    "Infants & children"
+  ],
+  "datasetSha256": "d45fef4cf73c531725012dcc3e542ddee0c0826947b842519244ccc48d8e31e2",
+  "symptoms": [
+    {
+      "id": "anxiety and nervousness",
+      "feature": "anxiety and nervousness",
+      "index": 0,
+      "label": "Anxiety or nervousness",
+      "category": "Mental health & sleep",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "depression",
+      "feature": "depression",
+      "index": 1,
+      "label": "Depression",
+      "category": "Mental health & sleep",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "shortness of breath",
+      "feature": "shortness of breath",
+      "index": 2,
+      "label": "Shortness of breath",
+      "category": "Respiratory",
+      "aliases": [
+        "breathlessness",
+        "dyspnea",
+        "dyspnoea"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "depressive or psychotic symptoms",
+      "feature": "depressive or psychotic symptoms",
+      "index": 3,
+      "label": "Depressive or psychotic symptoms",
+      "category": "Mental health & sleep",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "sharp chest pain",
+      "feature": "sharp chest pain",
+      "index": 4,
+      "label": "Sharp or stabbing chest pain",
+      "category": "Heart & circulation",
+      "aliases": [
+        "stabbing chest pain"
+      ],
+      "searchTerms": [
+        "chest discomfort",
+        "chest pain"
+      ],
+      "supported": true
+    },
+    {
+      "id": "dizziness",
+      "feature": "dizziness",
+      "index": 5,
+      "label": "Dizziness",
+      "category": "Neurological",
+      "aliases": [
+        "light headed",
+        "lightheadedness",
+        "vertigo"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "insomnia",
+      "feature": "insomnia",
+      "index": 6,
+      "label": "Insomnia",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "cannot sleep",
+        "difficulty sleeping",
+        "trouble sleeping"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "abnormal involuntary movements",
+      "feature": "abnormal involuntary movements",
+      "index": 7,
+      "label": "Involuntary movements or tremor",
+      "category": "Neurological",
+      "aliases": [
+        "involuntary movements",
+        "tremor"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "chest tightness",
+      "feature": "chest tightness",
+      "index": 8,
+      "label": "Chest tightness or pressure",
+      "category": "Heart & circulation",
+      "aliases": [
+        "chest pressure",
+        "tight chest"
+      ],
+      "searchTerms": [
+        "chest discomfort",
+        "chest pain"
+      ],
+      "supported": true
+    },
+    {
+      "id": "palpitations",
+      "feature": "palpitations",
+      "index": 9,
+      "label": "Palpitations (awareness of heartbeat)",
+      "category": "Heart & circulation",
+      "aliases": [
+        "heart racing",
+        "pounding heart",
+        "racing heart"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "irregular heartbeat",
+      "feature": "irregular heartbeat",
+      "index": 10,
+      "label": "Irregular heartbeat",
+      "category": "Heart & circulation",
+      "aliases": [
+        "arrhythmia",
+        "irregular pulse"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "breathing fast",
+      "feature": "breathing fast",
+      "index": 11,
+      "label": "Breathing fast",
+      "category": "Respiratory",
+      "aliases": [
+        "rapid breathing",
+        "tachypnea",
+        "tachypnoea"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hoarse voice",
+      "feature": "hoarse voice",
+      "index": 12,
+      "label": "Hoarse voice",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "hoarseness",
+        "raspy voice"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "sore throat",
+      "feature": "sore throat",
+      "index": 13,
+      "label": "Sore throat",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "painful throat",
+        "throat pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "difficulty speaking",
+      "feature": "difficulty speaking",
+      "index": 14,
+      "label": "Difficulty speaking",
+      "category": "Neurological",
+      "aliases": [
+        "slurred speech",
+        "speech difficulty"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "cough",
+      "feature": "cough",
+      "index": 15,
+      "label": "Cough",
+      "category": "Respiratory",
+      "aliases": [
+        "coughing"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "nasal congestion",
+      "feature": "nasal congestion",
+      "index": 16,
+      "label": "Nasal congestion",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "blocked nose",
+        "congested nose",
+        "stuffy nose"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "throat swelling",
+      "feature": "throat swelling",
+      "index": 17,
+      "label": "Throat swelling",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "swollen throat"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "diminished hearing",
+      "feature": "diminished hearing",
+      "index": 18,
+      "label": "Reduced hearing",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "hearing loss",
+        "reduced hearing"
+      ],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "difficulty in swallowing",
+      "feature": "difficulty in swallowing",
+      "index": 19,
+      "label": "Difficulty swallowing",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "dysphagia",
+        "trouble swallowing"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "skin swelling",
+      "feature": "skin swelling",
+      "index": 20,
+      "label": "Skin swelling",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "retention of urine",
+      "feature": "retention of urine",
+      "index": 21,
+      "label": "Retention of urine",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "cannot urinate",
+        "urinary retention"
+      ],
+      "searchTerms": [
+        "peeing",
+        "urination"
+      ],
+      "supported": true
+    },
+    {
+      "id": "leg pain",
+      "feature": "leg pain",
+      "index": 22,
+      "label": "Leg pain",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "leg ache"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hip pain",
+      "feature": "hip pain",
+      "index": 23,
+      "label": "Hip pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "suprapubic pain",
+      "feature": "suprapubic pain",
+      "index": 24,
+      "label": "Suprapubic pain",
+      "category": "Urinary & kidney",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "blood in stool",
+      "feature": "blood in stool",
+      "index": 25,
+      "label": "Blood in stool",
+      "category": "Digestive",
+      "aliases": [
+        "bloody stool",
+        "hematochezia"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "lack of growth",
+      "feature": "lack of growth",
+      "index": 26,
+      "label": "Poor growth in a child",
+      "category": "Infants & children",
+      "aliases": [
+        "failure to thrive",
+        "poor growth"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "symptoms of the scrotum and testes",
+      "feature": "symptoms of the scrotum and testes",
+      "index": 27,
+      "label": "Scrotum or testicle symptoms",
+      "category": "Men's health",
+      "aliases": [
+        "testicle symptoms"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "swelling of scrotum",
+      "feature": "swelling of scrotum",
+      "index": 28,
+      "label": "Scrotal swelling",
+      "category": "Men's health",
+      "aliases": [
+        "scrotal swelling"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pain in testicles",
+      "feature": "pain in testicles",
+      "index": 29,
+      "label": "Testicular pain",
+      "category": "Men's health",
+      "aliases": [
+        "testicular pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pus draining from ear",
+      "feature": "pus draining from ear",
+      "index": 30,
+      "label": "Ear discharge",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "ear discharge",
+        "otorrhea"
+      ],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "jaundice",
+      "feature": "jaundice",
+      "index": 31,
+      "label": "Jaundice",
+      "category": "Digestive",
+      "aliases": [
+        "yellow eyes",
+        "yellow skin"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "white discharge from eye",
+      "feature": "white discharge from eye",
+      "index": 32,
+      "label": "Eye discharge",
+      "category": "Eyes",
+      "aliases": [
+        "eye discharge"
+      ],
+      "searchTerms": [
+        "eye"
+      ],
+      "supported": true
+    },
+    {
+      "id": "irritable infant",
+      "feature": "irritable infant",
+      "index": 33,
+      "label": "Irritable or fussy infant",
+      "category": "Infants & children",
+      "aliases": [
+        "crying baby",
+        "fussy baby"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "abusing alcohol",
+      "feature": "abusing alcohol",
+      "index": 34,
+      "label": "Abusing alcohol",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "alcohol abuse"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "fainting",
+      "feature": "fainting",
+      "index": 35,
+      "label": "Fainting",
+      "category": "Neurological",
+      "aliases": [
+        "blackout",
+        "passed out",
+        "syncope"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hostile behavior",
+      "feature": "hostile behavior",
+      "index": 36,
+      "label": "Hostile behavior",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "aggression"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "drug abuse",
+      "feature": "drug abuse",
+      "index": 37,
+      "label": "Drug abuse",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "substance abuse"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "sharp abdominal pain",
+      "feature": "sharp abdominal pain",
+      "index": 38,
+      "label": "Sharp abdominal pain",
+      "category": "Digestive",
+      "aliases": [
+        "severe abdominal pain"
+      ],
+      "searchTerms": [
+        "abdominal pain",
+        "stomach pain"
+      ],
+      "supported": true
+    },
+    {
+      "id": "feeling ill",
+      "feature": "feeling ill",
+      "index": 39,
+      "label": "Feeling generally unwell",
+      "category": "General & systemic",
+      "aliases": [
+        "feeling sick all over",
+        "generally unwell",
+        "malaise",
+        "unwell"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "vomiting",
+      "feature": "vomiting",
+      "index": 40,
+      "label": "Vomiting",
+      "category": "Digestive",
+      "aliases": [
+        "emesis",
+        "throwing up",
+        "vomit"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "headache",
+      "feature": "headache",
+      "index": 41,
+      "label": "Headache",
+      "category": "Neurological",
+      "aliases": [
+        "head pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "nausea",
+      "feature": "nausea",
+      "index": 42,
+      "label": "Nausea",
+      "category": "Digestive",
+      "aliases": [
+        "feeling sick to the stomach",
+        "queasy"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "diarrhea",
+      "feature": "diarrhea",
+      "index": 43,
+      "label": "Diarrhea",
+      "category": "Digestive",
+      "aliases": [
+        "loose motions",
+        "loose stools"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "vaginal itching",
+      "feature": "vaginal itching",
+      "index": 44,
+      "label": "Vaginal itching",
+      "category": "Women's health",
+      "aliases": [
+        "itchy vagina"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "painful urination",
+      "feature": "painful urination",
+      "index": 45,
+      "label": "Painful urination",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "burning urination",
+        "dysuria",
+        "pain when urinating"
+      ],
+      "searchTerms": [
+        "peeing",
+        "urination"
+      ],
+      "supported": true
+    },
+    {
+      "id": "involuntary urination",
+      "feature": "involuntary urination",
+      "index": 46,
+      "label": "Involuntary urination",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "incontinence",
+        "urine leakage"
+      ],
+      "searchTerms": [
+        "peeing",
+        "urination"
+      ],
+      "supported": true
+    },
+    {
+      "id": "pain during intercourse",
+      "feature": "pain during intercourse",
+      "index": 47,
+      "label": "Pain during sex",
+      "category": "Women's health",
+      "aliases": [
+        "dyspareunia",
+        "pain during sex"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "frequent urination",
+      "feature": "frequent urination",
+      "index": 48,
+      "label": "Frequent urination",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "frequent trips to the bathroom",
+        "urinating often"
+      ],
+      "searchTerms": [
+        "peeing",
+        "urination"
+      ],
+      "supported": true
+    },
+    {
+      "id": "lower abdominal pain",
+      "feature": "lower abdominal pain",
+      "index": 49,
+      "label": "Lower abdominal pain",
+      "category": "Digestive",
+      "aliases": [
+        "lower stomach pain"
+      ],
+      "searchTerms": [
+        "abdominal pain",
+        "stomach pain"
+      ],
+      "supported": true
+    },
+    {
+      "id": "vaginal discharge",
+      "feature": "vaginal discharge",
+      "index": 50,
+      "label": "Vaginal discharge",
+      "category": "Women's health",
+      "aliases": [
+        "vaginal secretions"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "blood in urine",
+      "feature": "blood in urine",
+      "index": 51,
+      "label": "Blood in urine",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "bloody urine",
+        "haematuria",
+        "hematuria"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hot flashes",
+      "feature": "hot flashes",
+      "index": 52,
+      "label": "Hot flushes",
+      "category": "Women's health",
+      "aliases": [
+        "hot flushes"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "intermenstrual bleeding",
+      "feature": "intermenstrual bleeding",
+      "index": 53,
+      "label": "Bleeding between periods",
+      "category": "Women's health",
+      "aliases": [
+        "bleeding between periods"
+      ],
+      "searchTerms": [
+        "period"
+      ],
+      "supported": true
+    },
+    {
+      "id": "hand or finger pain",
+      "feature": "hand or finger pain",
+      "index": 54,
+      "label": "Hand or finger pain",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "finger pain",
+        "hand pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "wrist pain",
+      "feature": "wrist pain",
+      "index": 55,
+      "label": "Wrist pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hand or finger swelling",
+      "feature": "hand or finger swelling",
+      "index": 56,
+      "label": "Hand or finger swelling",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "arm pain",
+      "feature": "arm pain",
+      "index": 57,
+      "label": "Arm pain",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "arm ache"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "wrist swelling",
+      "feature": "wrist swelling",
+      "index": 58,
+      "label": "Wrist swelling",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "arm stiffness or tightness",
+      "feature": "arm stiffness or tightness",
+      "index": 59,
+      "label": "Arm stiffness or tightness",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "arm swelling",
+      "feature": "arm swelling",
+      "index": 60,
+      "label": "Arm swelling",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "hand or finger stiffness or tightness",
+      "feature": "hand or finger stiffness or tightness",
+      "index": 61,
+      "label": "Hand or finger stiffness",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "lip swelling",
+      "feature": "lip swelling",
+      "index": 62,
+      "label": "Lip swelling",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "toothache",
+      "feature": "toothache",
+      "index": 63,
+      "label": "Toothache",
+      "category": "Mouth & dental",
+      "aliases": [
+        "tooth pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "abnormal appearing skin",
+      "feature": "abnormal appearing skin",
+      "index": 64,
+      "label": "Abnormal-looking skin",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "skin lesion",
+      "feature": "skin lesion",
+      "index": 65,
+      "label": "Skin lesion",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "acne or pimples",
+      "feature": "acne or pimples",
+      "index": 66,
+      "label": "Acne or pimples",
+      "category": "Skin",
+      "aliases": [
+        "acne",
+        "pimples"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "facial pain",
+      "feature": "facial pain",
+      "index": 67,
+      "label": "Facial pain",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "face pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "mouth ulcer",
+      "feature": "mouth ulcer",
+      "index": 68,
+      "label": "Mouth ulcer",
+      "category": "Mouth & dental",
+      "aliases": [
+        "canker sore",
+        "mouth sore"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "skin growth",
+      "feature": "skin growth",
+      "index": 69,
+      "label": "Skin growth",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "diminished vision",
+      "feature": "diminished vision",
+      "index": 70,
+      "label": "Reduced vision",
+      "category": "Eyes",
+      "aliases": [],
+      "searchTerms": [
+        "eye",
+        "vision"
+      ],
+      "supported": true
+    },
+    {
+      "id": "double vision",
+      "feature": "double vision",
+      "index": 71,
+      "label": "Double vision",
+      "category": "Eyes",
+      "aliases": [
+        "diplopia"
+      ],
+      "searchTerms": [
+        "vision"
+      ],
+      "supported": true
+    },
+    {
+      "id": "symptoms of eye",
+      "feature": "symptoms of eye",
+      "index": 72,
+      "label": "Symptoms of eye",
+      "category": "Eyes",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pain in eye",
+      "feature": "pain in eye",
+      "index": 73,
+      "label": "Pain in eye",
+      "category": "Eyes",
+      "aliases": [
+        "eye pain"
+      ],
+      "searchTerms": [
+        "eye"
+      ],
+      "supported": true
+    },
+    {
+      "id": "abnormal movement of eyelid",
+      "feature": "abnormal movement of eyelid",
+      "index": 74,
+      "label": "Eyelid twitching",
+      "category": "Eyes",
+      "aliases": [
+        "eyelid twitching"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "foreign body sensation in eye",
+      "feature": "foreign body sensation in eye",
+      "index": 75,
+      "label": "Feeling something in the eye",
+      "category": "Eyes",
+      "aliases": [
+        "something in the eye"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "irregular appearing scalp",
+      "feature": "irregular appearing scalp",
+      "index": 76,
+      "label": "Scalp changes",
+      "category": "Skin",
+      "aliases": [
+        "scalp changes"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "back pain",
+      "feature": "back pain",
+      "index": 77,
+      "label": "Back pain",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "backache"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "neck pain",
+      "feature": "neck pain",
+      "index": 78,
+      "label": "Neck pain",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "neck ache"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "low back pain",
+      "feature": "low back pain",
+      "index": 79,
+      "label": "Low back pain",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "lower back pain",
+        "lumbago"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pain of the anus",
+      "feature": "pain of the anus",
+      "index": 80,
+      "label": "Anal pain",
+      "category": "Digestive",
+      "aliases": [
+        "anal pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pain during pregnancy",
+      "feature": "pain during pregnancy",
+      "index": 81,
+      "label": "Pain during pregnancy",
+      "category": "Pregnancy",
+      "aliases": [
+        "pregnancy pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pelvic pain",
+      "feature": "pelvic pain",
+      "index": 82,
+      "label": "Pelvic pain",
+      "category": "Women's health",
+      "aliases": [
+        "pain in the pelvis"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "impotence",
+      "feature": "impotence",
+      "index": 83,
+      "label": "Impotence",
+      "category": "Men's health",
+      "aliases": [
+        "erectile dysfunction"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "vomiting blood",
+      "feature": "vomiting blood",
+      "index": 84,
+      "label": "Vomiting blood",
+      "category": "Digestive",
+      "aliases": [
+        "blood in vomit",
+        "hematemesis"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "regurgitation",
+      "feature": "regurgitation",
+      "index": 85,
+      "label": "Regurgitation (food coming back up)",
+      "category": "Digestive",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "burning abdominal pain",
+      "feature": "burning abdominal pain",
+      "index": 86,
+      "label": "Burning abdominal pain",
+      "category": "Digestive",
+      "aliases": [
+        "burning stomach pain"
+      ],
+      "searchTerms": [
+        "abdominal pain",
+        "stomach pain"
+      ],
+      "supported": true
+    },
+    {
+      "id": "restlessness",
+      "feature": "restlessness",
+      "index": 87,
+      "label": "Restlessness",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "restless"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "wheezing",
+      "feature": "wheezing",
+      "index": 88,
+      "label": "Wheezing",
+      "category": "Respiratory",
+      "aliases": [
+        "wheeze"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "peripheral edema",
+      "feature": "peripheral edema",
+      "index": 89,
+      "label": "Swelling of the legs or ankles (edema)",
+      "category": "Heart & circulation",
+      "aliases": [
+        "edema",
+        "oedema"
+      ],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "neck mass",
+      "feature": "neck mass",
+      "index": 90,
+      "label": "Neck mass",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "neck lump"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "ear pain",
+      "feature": "ear pain",
+      "index": 91,
+      "label": "Ear pain",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "ear ache",
+        "earache"
+      ],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "jaw swelling",
+      "feature": "jaw swelling",
+      "index": 92,
+      "label": "Jaw swelling",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "swollen jaw"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "mouth dryness",
+      "feature": "mouth dryness",
+      "index": 93,
+      "label": "Dry mouth",
+      "category": "Mouth & dental",
+      "aliases": [
+        "dry mouth",
+        "xerostomia"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "neck swelling",
+      "feature": "neck swelling",
+      "index": 94,
+      "label": "Neck swelling",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "swollen neck"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "knee pain",
+      "feature": "knee pain",
+      "index": 95,
+      "label": "Knee pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "foot or toe pain",
+      "feature": "foot or toe pain",
+      "index": 96,
+      "label": "Foot or toe pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "ankle pain",
+      "feature": "ankle pain",
+      "index": 97,
+      "label": "Ankle pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "bones are painful",
+      "feature": "bones are painful",
+      "index": 98,
+      "label": "Bones are painful",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "bone pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "elbow pain",
+      "feature": "elbow pain",
+      "index": 99,
+      "label": "Elbow pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "knee swelling",
+      "feature": "knee swelling",
+      "index": 100,
+      "label": "Knee swelling",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "skin moles",
+      "feature": "skin moles",
+      "index": 101,
+      "label": "Skin moles",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "weight gain",
+      "feature": "weight gain",
+      "index": 102,
+      "label": "Weight gain",
+      "category": "General & systemic",
+      "aliases": [
+        "gained weight",
+        "weight increase"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "problems with movement",
+      "feature": "problems with movement",
+      "index": 103,
+      "label": "Difficulty with movement or coordination",
+      "category": "Neurological",
+      "aliases": [
+        "clumsiness",
+        "movement difficulty"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "knee stiffness or tightness",
+      "feature": "knee stiffness or tightness",
+      "index": 104,
+      "label": "Knee stiffness",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "leg swelling",
+      "feature": "leg swelling",
+      "index": 105,
+      "label": "Leg swelling",
+      "category": "Heart & circulation",
+      "aliases": [
+        "swollen legs"
+      ],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "foot or toe swelling",
+      "feature": "foot or toe swelling",
+      "index": 106,
+      "label": "Foot or toe swelling",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "heartburn",
+      "feature": "heartburn",
+      "index": 107,
+      "label": "Heartburn",
+      "category": "Digestive",
+      "aliases": [
+        "acid reflux",
+        "gerd",
+        "reflux"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "infant feeding problem",
+      "feature": "infant feeding problem",
+      "index": 108,
+      "label": "Infant feeding problem",
+      "category": "Infants & children",
+      "aliases": [
+        "feeding difficulty"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "vaginal pain",
+      "feature": "vaginal pain",
+      "index": 109,
+      "label": "Vaginal pain",
+      "category": "Women's health",
+      "aliases": [
+        "pain in the vagina"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "vaginal redness",
+      "feature": "vaginal redness",
+      "index": 110,
+      "label": "Vaginal redness",
+      "category": "Women's health",
+      "aliases": [
+        "redness of the vagina"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "weakness",
+      "feature": "weakness",
+      "index": 111,
+      "label": "Weakness",
+      "category": "General & systemic",
+      "aliases": [
+        "feeling weak",
+        "generalised weakness",
+        "generalized weakness"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "decreased heart rate",
+      "feature": "decreased heart rate",
+      "index": 112,
+      "label": "Slow heart rate",
+      "category": "Heart & circulation",
+      "aliases": [
+        "bradycardia",
+        "slow heart rate"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "increased heart rate",
+      "feature": "increased heart rate",
+      "index": 113,
+      "label": "Fast heart rate",
+      "category": "Heart & circulation",
+      "aliases": [
+        "fast heart rate",
+        "tachycardia"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "ringing in ear",
+      "feature": "ringing in ear",
+      "index": 114,
+      "label": "Ringing in the ears (tinnitus)",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "tinnitus"
+      ],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "plugged feeling in ear",
+      "feature": "plugged feeling in ear",
+      "index": 115,
+      "label": "Blocked or full ear",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "blocked ear",
+        "ear fullness"
+      ],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "itchy ear(s)",
+      "feature": "itchy ear(s)",
+      "index": 116,
+      "label": "Itchy ears",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "itchy ears"
+      ],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "frontal headache",
+      "feature": "frontal headache",
+      "index": 117,
+      "label": "Frontal headache",
+      "category": "Neurological",
+      "aliases": [
+        "forehead headache"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "fluid in ear",
+      "feature": "fluid in ear",
+      "index": 118,
+      "label": "Fluid in ear",
+      "category": "Ear, nose & throat",
+      "aliases": [],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "spots or clouds in vision",
+      "feature": "spots or clouds in vision",
+      "index": 119,
+      "label": "Floaters or spots in vision",
+      "category": "Eyes",
+      "aliases": [
+        "floaters"
+      ],
+      "searchTerms": [
+        "vision"
+      ],
+      "supported": true
+    },
+    {
+      "id": "eye redness",
+      "feature": "eye redness",
+      "index": 120,
+      "label": "Eye redness",
+      "category": "Eyes",
+      "aliases": [
+        "red eye"
+      ],
+      "searchTerms": [
+        "eye"
+      ],
+      "supported": true
+    },
+    {
+      "id": "lacrimation",
+      "feature": "lacrimation",
+      "index": 121,
+      "label": "Watery eyes",
+      "category": "Eyes",
+      "aliases": [
+        "tearing",
+        "watery eyes"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "itchiness of eye",
+      "feature": "itchiness of eye",
+      "index": 122,
+      "label": "Itchy eyes",
+      "category": "Eyes",
+      "aliases": [
+        "itchy eyes"
+      ],
+      "searchTerms": [
+        "eye"
+      ],
+      "supported": true
+    },
+    {
+      "id": "blindness",
+      "feature": "blindness",
+      "index": 123,
+      "label": "Blindness",
+      "category": "Eyes",
+      "aliases": [
+        "blind",
+        "vision loss"
+      ],
+      "searchTerms": [
+        "vision"
+      ],
+      "supported": true
+    },
+    {
+      "id": "eye burns or stings",
+      "feature": "eye burns or stings",
+      "index": 124,
+      "label": "Eye burns or stings",
+      "category": "Eyes",
+      "aliases": [
+        "burning eyes"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "decreased appetite",
+      "feature": "decreased appetite",
+      "index": 125,
+      "label": "Loss of appetite",
+      "category": "General & systemic",
+      "aliases": [
+        "appetite loss",
+        "loss of appetite",
+        "not hungry",
+        "poor appetite"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "excessive anger",
+      "feature": "excessive anger",
+      "index": 126,
+      "label": "Excessive anger",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "anger issues"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "loss of sensation",
+      "feature": "loss of sensation",
+      "index": 127,
+      "label": "Numbness or loss of sensation",
+      "category": "Neurological",
+      "aliases": [
+        "numb",
+        "numbness"
+      ],
+      "searchTerms": [
+        "numbness"
+      ],
+      "supported": true
+    },
+    {
+      "id": "focal weakness",
+      "feature": "focal weakness",
+      "index": 128,
+      "label": "Weakness on one side of the body",
+      "category": "Neurological",
+      "aliases": [
+        "one sided weakness",
+        "one-sided weakness"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "symptoms of the face",
+      "feature": "symptoms of the face",
+      "index": 129,
+      "label": "Facial symptoms",
+      "category": "Ear, nose & throat",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "disturbance of memory",
+      "feature": "disturbance of memory",
+      "index": 130,
+      "label": "Memory problems",
+      "category": "Neurological",
+      "aliases": [
+        "forgetfulness",
+        "memory loss"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "paresthesia",
+      "feature": "paresthesia",
+      "index": 131,
+      "label": "Tingling or pins and needles",
+      "category": "Neurological",
+      "aliases": [
+        "pins and needles",
+        "tingling"
+      ],
+      "searchTerms": [
+        "tingling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "side pain",
+      "feature": "side pain",
+      "index": 132,
+      "label": "Flank (side) pain",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "flank pain"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "fever",
+      "feature": "fever",
+      "index": 133,
+      "label": "Fever",
+      "category": "General & systemic",
+      "aliases": [
+        "feverish",
+        "high temperature",
+        "pyrexia",
+        "temperature"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "shoulder pain",
+      "feature": "shoulder pain",
+      "index": 134,
+      "label": "Shoulder pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "shoulder stiffness or tightness",
+      "feature": "shoulder stiffness or tightness",
+      "index": 135,
+      "label": "Shoulder stiffness",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "ache all over",
+      "feature": "ache all over",
+      "index": 136,
+      "label": "Aching all over (muscle aches)",
+      "category": "General & systemic",
+      "aliases": [
+        "aching muscles",
+        "body aches",
+        "muscle aches",
+        "myalgia"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "lower body pain",
+      "feature": "lower body pain",
+      "index": 137,
+      "label": "Lower body pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "problems during pregnancy",
+      "feature": "problems during pregnancy",
+      "index": 138,
+      "label": "Problems during pregnancy",
+      "category": "Pregnancy",
+      "aliases": [
+        "pregnancy complications"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "spotting or bleeding during pregnancy",
+      "feature": "spotting or bleeding during pregnancy",
+      "index": 139,
+      "label": "Spotting or bleeding in pregnancy",
+      "category": "Pregnancy",
+      "aliases": [
+        "pregnancy spotting"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "cramps and spasms",
+      "feature": "cramps and spasms",
+      "index": 140,
+      "label": "Cramps and spasms",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "muscle cramps",
+        "muscle spasms",
+        "spasms"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "upper abdominal pain",
+      "feature": "upper abdominal pain",
+      "index": 141,
+      "label": "Upper abdominal pain",
+      "category": "Digestive",
+      "aliases": [
+        "epigastric pain",
+        "upper stomach pain"
+      ],
+      "searchTerms": [
+        "abdominal pain",
+        "stomach pain"
+      ],
+      "supported": true
+    },
+    {
+      "id": "stomach bloating",
+      "feature": "stomach bloating",
+      "index": 142,
+      "label": "Bloating",
+      "category": "Digestive",
+      "aliases": [
+        "bloated",
+        "bloating"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "changes in stool appearance",
+      "feature": "changes in stool appearance",
+      "index": 143,
+      "label": "Change in stool appearance",
+      "category": "Digestive",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "unusual color or odor to urine",
+      "feature": "unusual color or odor to urine",
+      "index": 144,
+      "label": "Unusual urine colour or smell",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "cloudy urine",
+        "dark urine",
+        "smelly urine"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "kidney mass",
+      "feature": "kidney mass",
+      "index": 145,
+      "label": "Kidney mass",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "kidney lump"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "symptoms of prostate",
+      "feature": "symptoms of prostate",
+      "index": 146,
+      "label": "Prostate-related symptoms",
+      "category": "Men's health",
+      "aliases": [
+        "prostate symptoms"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "difficulty breathing",
+      "feature": "difficulty breathing",
+      "index": 147,
+      "label": "Difficulty breathing",
+      "category": "Respiratory",
+      "aliases": [
+        "hard to breathe",
+        "trouble breathing"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "rib pain",
+      "feature": "rib pain",
+      "index": 148,
+      "label": "Rib pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "joint pain",
+      "feature": "joint pain",
+      "index": 149,
+      "label": "Joint pain",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "arthralgia"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hand or finger lump or mass",
+      "feature": "hand or finger lump or mass",
+      "index": 150,
+      "label": "Lump on hand or finger",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "finger lump",
+        "hand lump"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "chills",
+      "feature": "chills",
+      "index": 151,
+      "label": "Chills",
+      "category": "General & systemic",
+      "aliases": [
+        "feeling cold",
+        "rigors",
+        "shivering"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "groin pain",
+      "feature": "groin pain",
+      "index": 152,
+      "label": "Groin pain",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "fatigue",
+      "feature": "fatigue",
+      "index": 153,
+      "label": "Fatigue",
+      "category": "General & systemic",
+      "aliases": [
+        "exhaustion",
+        "low energy",
+        "tired",
+        "tiredness"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "regurgitation.1",
+      "feature": "regurgitation.1",
+      "index": 154,
+      "label": "Regurgitation (second type)",
+      "category": "Digestive",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "symptoms of the kidneys",
+      "feature": "symptoms of the kidneys",
+      "index": 155,
+      "label": "Kidney-related symptoms",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "kidney symptoms"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "melena",
+      "feature": "melena",
+      "index": 156,
+      "label": "Black, tarry stools",
+      "category": "Digestive",
+      "aliases": [
+        "black stools",
+        "black tarry stools",
+        "tarry stool"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "coughing up sputum",
+      "feature": "coughing up sputum",
+      "index": 157,
+      "label": "Coughing up sputum",
+      "category": "Respiratory",
+      "aliases": [
+        "phlegm",
+        "productive cough",
+        "sputum"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "seizures",
+      "feature": "seizures",
+      "index": 158,
+      "label": "Seizures",
+      "category": "Neurological",
+      "aliases": [
+        "convulsions",
+        "fits"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "delusions or hallucinations",
+      "feature": "delusions or hallucinations",
+      "index": 159,
+      "label": "Delusions or hallucinations",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "delusions",
+        "hallucinations"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "excessive urination at night",
+      "feature": "excessive urination at night",
+      "index": 160,
+      "label": "Excessive urination at night",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "nocturia",
+        "waking to urinate"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "bleeding from eye",
+      "feature": "bleeding from eye",
+      "index": 161,
+      "label": "Bleeding from eye",
+      "category": "Eyes",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "rectal bleeding",
+      "feature": "rectal bleeding",
+      "index": 162,
+      "label": "Rectal bleeding",
+      "category": "Digestive",
+      "aliases": [
+        "bleeding from the rectum"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "constipation",
+      "feature": "constipation",
+      "index": 163,
+      "label": "Constipation",
+      "category": "Digestive",
+      "aliases": [
+        "hard stools",
+        "infrequent bowel movements"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "temper problems",
+      "feature": "temper problems",
+      "index": 164,
+      "label": "Temper problems",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "short temper"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "coryza",
+      "feature": "coryza",
+      "index": 165,
+      "label": "Runny nose (coryza)",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "rhinorrhea",
+        "rhinorrhoea",
+        "runny nose"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hemoptysis",
+      "feature": "hemoptysis",
+      "index": 166,
+      "label": "Coughing up blood",
+      "category": "Respiratory",
+      "aliases": [
+        "blood in sputum",
+        "coughing blood"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "allergic reaction",
+      "feature": "allergic reaction",
+      "index": 167,
+      "label": "Allergic reaction",
+      "category": "General & systemic",
+      "aliases": [
+        "allergic symptoms",
+        "allergy symptoms"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "congestion in chest",
+      "feature": "congestion in chest",
+      "index": 168,
+      "label": "Congestion in chest",
+      "category": "Respiratory",
+      "aliases": [
+        "chest congestion"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "sleepiness",
+      "feature": "sleepiness",
+      "index": 169,
+      "label": "Sleepiness",
+      "category": "General & systemic",
+      "aliases": [
+        "drowsiness",
+        "drowsy",
+        "sleepy"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "apnea",
+      "feature": "apnea",
+      "index": 170,
+      "label": "Pauses in breathing (apnea)",
+      "category": "Respiratory",
+      "aliases": [
+        "pauses in breathing",
+        "stopped breathing"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "abnormal breathing sounds",
+      "feature": "abnormal breathing sounds",
+      "index": 171,
+      "label": "Noisy or abnormal breathing",
+      "category": "Respiratory",
+      "aliases": [
+        "noisy breathing"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "blood clots during menstrual periods",
+      "feature": "blood clots during menstrual periods",
+      "index": 172,
+      "label": "Blood clots during periods",
+      "category": "Women's health",
+      "aliases": [
+        "period clots"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pulling at ears",
+      "feature": "pulling at ears",
+      "index": 173,
+      "label": "Infant pulling at ears",
+      "category": "Infants & children",
+      "aliases": [
+        "ear pulling"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "gum pain",
+      "feature": "gum pain",
+      "index": 174,
+      "label": "Gum pain",
+      "category": "Mouth & dental",
+      "aliases": [
+        "painful gums"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "redness in ear",
+      "feature": "redness in ear",
+      "index": 175,
+      "label": "Redness in the ear",
+      "category": "Ear, nose & throat",
+      "aliases": [],
+      "searchTerms": [
+        "ear"
+      ],
+      "supported": true
+    },
+    {
+      "id": "fluid retention",
+      "feature": "fluid retention",
+      "index": 176,
+      "label": "Fluid retention",
+      "category": "Heart & circulation",
+      "aliases": [
+        "water retention"
+      ],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "flu-like syndrome",
+      "feature": "flu-like syndrome",
+      "index": 177,
+      "label": "Flu-like symptoms",
+      "category": "General & systemic",
+      "aliases": [
+        "flu like symptoms",
+        "influenza-like illness"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "sinus congestion",
+      "feature": "sinus congestion",
+      "index": 178,
+      "label": "Sinus congestion",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "blocked sinuses",
+        "sinus pressure"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "painful sinuses",
+      "feature": "painful sinuses",
+      "index": 179,
+      "label": "Painful sinuses",
+      "category": "Ear, nose & throat",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "fears and phobias",
+      "feature": "fears and phobias",
+      "index": 180,
+      "label": "Fears or phobias",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "fear",
+        "phobia"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "recent pregnancy",
+      "feature": "recent pregnancy",
+      "index": 181,
+      "label": "Recently pregnant",
+      "category": "Pregnancy",
+      "aliases": [
+        "recently pregnant"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "uterine contractions",
+      "feature": "uterine contractions",
+      "index": 182,
+      "label": "Uterine contractions",
+      "category": "Pregnancy",
+      "aliases": [
+        "contractions"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "burning chest pain",
+      "feature": "burning chest pain",
+      "index": 183,
+      "label": "Burning chest pain",
+      "category": "Heart & circulation",
+      "aliases": [
+        "burning in the chest"
+      ],
+      "searchTerms": [
+        "chest discomfort",
+        "chest pain"
+      ],
+      "supported": true
+    },
+    {
+      "id": "back cramps or spasms",
+      "feature": "back cramps or spasms",
+      "index": 184,
+      "label": "Back cramps or spasms",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "back mass or lump",
+      "feature": "back mass or lump",
+      "index": 185,
+      "label": "Lump on the back",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "back lump"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "nosebleed",
+      "feature": "nosebleed",
+      "index": 186,
+      "label": "Nosebleed",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "epistaxis"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "long menstrual periods",
+      "feature": "long menstrual periods",
+      "index": 187,
+      "label": "Prolonged periods",
+      "category": "Women's health",
+      "aliases": [
+        "prolonged periods"
+      ],
+      "searchTerms": [
+        "period"
+      ],
+      "supported": true
+    },
+    {
+      "id": "heavy menstrual flow",
+      "feature": "heavy menstrual flow",
+      "index": 188,
+      "label": "Heavy periods",
+      "category": "Women's health",
+      "aliases": [
+        "heavy periods",
+        "menorrhagia"
+      ],
+      "searchTerms": [
+        "period"
+      ],
+      "supported": true
+    },
+    {
+      "id": "unpredictable menstruation",
+      "feature": "unpredictable menstruation",
+      "index": 189,
+      "label": "Irregular periods",
+      "category": "Women's health",
+      "aliases": [
+        "irregular periods"
+      ],
+      "searchTerms": [
+        "period"
+      ],
+      "supported": true
+    },
+    {
+      "id": "painful menstruation",
+      "feature": "painful menstruation",
+      "index": 190,
+      "label": "Painful periods",
+      "category": "Women's health",
+      "aliases": [
+        "dysmenorrhea",
+        "menstrual cramps",
+        "period pain"
+      ],
+      "searchTerms": [
+        "period"
+      ],
+      "supported": true
+    },
+    {
+      "id": "infertility",
+      "feature": "infertility",
+      "index": 191,
+      "label": "Infertility",
+      "category": "Women's health",
+      "aliases": [
+        "difficulty conceiving"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "frequent menstruation",
+      "feature": "frequent menstruation",
+      "index": 192,
+      "label": "Frequent periods",
+      "category": "Women's health",
+      "aliases": [
+        "frequent periods"
+      ],
+      "searchTerms": [
+        "period"
+      ],
+      "supported": true
+    },
+    {
+      "id": "sweating",
+      "feature": "sweating",
+      "index": 193,
+      "label": "Sweating",
+      "category": "General & systemic",
+      "aliases": [
+        "night sweats",
+        "perspiration",
+        "sweaty"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "mass on eyelid",
+      "feature": "mass on eyelid",
+      "index": 194,
+      "label": "Lump on the eyelid",
+      "category": "Eyes",
+      "aliases": [
+        "eyelid lump"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "swollen eye",
+      "feature": "swollen eye",
+      "index": 195,
+      "label": "Swollen eye",
+      "category": "Eyes",
+      "aliases": [
+        "eye swelling"
+      ],
+      "searchTerms": [
+        "eye"
+      ],
+      "supported": true
+    },
+    {
+      "id": "eyelid swelling",
+      "feature": "eyelid swelling",
+      "index": 196,
+      "label": "Eyelid swelling",
+      "category": "Eyes",
+      "aliases": [
+        "swollen eyelid"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "eyelid lesion or rash",
+      "feature": "eyelid lesion or rash",
+      "index": 197,
+      "label": "Eyelid lesion or rash",
+      "category": "Eyes",
+      "aliases": [
+        "eyelid rash"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "symptoms of bladder",
+      "feature": "symptoms of bladder",
+      "index": 198,
+      "label": "Bladder-related symptoms",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "bladder symptoms"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "irregular appearing nails",
+      "feature": "irregular appearing nails",
+      "index": 199,
+      "label": "Nail changes",
+      "category": "Skin",
+      "aliases": [
+        "nail changes"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "itching of skin",
+      "feature": "itching of skin",
+      "index": 200,
+      "label": "Itching of skin",
+      "category": "Skin",
+      "aliases": [
+        "itchy skin",
+        "pruritus"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hurts to breath",
+      "feature": "hurts to breath",
+      "index": 201,
+      "label": "Pain when breathing",
+      "category": "Respiratory",
+      "aliases": [
+        "pain when breathing",
+        "painful breathing"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "skin dryness, peeling, scaliness, or roughness",
+      "feature": "skin dryness, peeling, scaliness, or roughness",
+      "index": 202,
+      "label": "Dry, peeling or scaly skin",
+      "category": "Skin",
+      "aliases": [
+        "dry skin",
+        "peeling skin",
+        "scaly skin"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "skin irritation",
+      "feature": "skin irritation",
+      "index": 203,
+      "label": "Skin irritation",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "itchy scalp",
+      "feature": "itchy scalp",
+      "index": 204,
+      "label": "Itchy scalp",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "warts",
+      "feature": "warts",
+      "index": 205,
+      "label": "Warts",
+      "category": "Skin",
+      "aliases": [
+        "verruca"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "skin rash",
+      "feature": "skin rash",
+      "index": 206,
+      "label": "Skin rash",
+      "category": "Skin",
+      "aliases": [
+        "rash"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "mass or swelling around the anus",
+      "feature": "mass or swelling around the anus",
+      "index": 207,
+      "label": "Lump or swelling around the anus",
+      "category": "Digestive",
+      "aliases": [
+        "anal lump",
+        "anal swelling"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "ankle swelling",
+      "feature": "ankle swelling",
+      "index": 208,
+      "label": "Ankle swelling",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "elbow swelling",
+      "feature": "elbow swelling",
+      "index": 209,
+      "label": "Elbow swelling",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [
+        "swelling"
+      ],
+      "supported": true
+    },
+    {
+      "id": "bleeding from ear",
+      "feature": "bleeding from ear",
+      "index": 210,
+      "label": "Bleeding from ear",
+      "category": "Ear, nose & throat",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hand or finger weakness",
+      "feature": "hand or finger weakness",
+      "index": 211,
+      "label": "Hand or finger weakness",
+      "category": "Neurological",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "low self-esteem",
+      "feature": "low self-esteem",
+      "index": 212,
+      "label": "Low self-esteem",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "low confidence"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "itching of the anus",
+      "feature": "itching of the anus",
+      "index": 213,
+      "label": "Itchy anus",
+      "category": "Digestive",
+      "aliases": [
+        "itchy anus"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "swollen or red tonsils",
+      "feature": "swollen or red tonsils",
+      "index": 214,
+      "label": "Swollen or red tonsils",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "tonsillitis"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hip stiffness or tightness",
+      "feature": "hip stiffness or tightness",
+      "index": 215,
+      "label": "Hip stiffness",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "mouth pain",
+      "feature": "mouth pain",
+      "index": 216,
+      "label": "Mouth pain",
+      "category": "Mouth & dental",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "arm weakness",
+      "feature": "arm weakness",
+      "index": 217,
+      "label": "Arm weakness",
+      "category": "Neurological",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "obsessions and compulsions",
+      "feature": "obsessions and compulsions",
+      "index": 218,
+      "label": "Obsessions or compulsions",
+      "category": "Mental health & sleep",
+      "aliases": [
+        "ocd"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "antisocial behavior",
+      "feature": "antisocial behavior",
+      "index": 219,
+      "label": "Antisocial behavior",
+      "category": "Mental health & sleep",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "sneezing",
+      "feature": "sneezing",
+      "index": 220,
+      "label": "Sneezing",
+      "category": "Ear, nose & throat",
+      "aliases": [
+        "sneeze"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "leg weakness",
+      "feature": "leg weakness",
+      "index": 221,
+      "label": "Leg weakness",
+      "category": "Neurological",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hysterical behavior",
+      "feature": "hysterical behavior",
+      "index": 222,
+      "label": "Hysterical behavior",
+      "category": "Mental health & sleep",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "arm lump or mass",
+      "feature": "arm lump or mass",
+      "index": 223,
+      "label": "Lump on the arm",
+      "category": "Musculoskeletal",
+      "aliases": [
+        "arm lump"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "bleeding gums",
+      "feature": "bleeding gums",
+      "index": 224,
+      "label": "Bleeding gums",
+      "category": "Mouth & dental",
+      "aliases": [
+        "gum bleeding"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "pain in gums",
+      "feature": "pain in gums",
+      "index": 225,
+      "label": "Gum pain",
+      "category": "Mouth & dental",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "diaper rash",
+      "feature": "diaper rash",
+      "index": 226,
+      "label": "Nappy rash",
+      "category": "Infants & children",
+      "aliases": [
+        "nappy rash"
+      ],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "hesitancy",
+      "feature": "hesitancy",
+      "index": 227,
+      "label": "Hesitancy",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "difficulty starting urination"
+      ],
+      "searchTerms": [
+        "peeing",
+        "urination"
+      ],
+      "supported": true
+    },
+    {
+      "id": "back stiffness or tightness",
+      "feature": "back stiffness or tightness",
+      "index": 228,
+      "label": "Back stiffness",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": true
+    },
+    {
+      "id": "low urine output",
+      "feature": "low urine output",
+      "index": 229,
+      "label": "Passing less urine",
+      "category": "Urinary & kidney",
+      "aliases": [
+        "oliguria",
+        "reduced urine"
+      ],
+      "searchTerms": [],
+      "supported": true
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "weight_loss",
+      "label": "Unexplained weight loss",
+      "category": "General & systemic",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "The trained model has no feature for weight loss. It cannot be used for prediction until labelled training data including this symptom is available."
+    },
+    {
+      "id": "muscle_pain",
+      "label": "Muscle pain (generalised)",
+      "category": "Musculoskeletal",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "The closest supported feature is 'Aching all over (muscle aches)'. A separate generalised muscle-pain feature is not in the model."
+    },
+    {
+      "id": "loss_of_taste_smell",
+      "label": "Loss of taste or smell",
+      "category": "Ear, nose & throat",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "No taste or smell feature exists in the trained 230-feature schema, so it cannot influence a prediction."
+    },
+    {
+      "id": "hair_loss",
+      "label": "Hair loss",
+      "category": "Skin",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "Hair loss is not represented in the model's feature schema."
+    },
+    {
+      "id": "bad_breath",
+      "label": "Bad breath",
+      "category": "Mouth & dental",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "Bad breath is not represented in the model's feature schema."
+    },
+    {
+      "id": "cold_intolerance",
+      "label": "Cold intolerance",
+      "category": "General & systemic",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "Cold intolerance is not represented in the model's feature schema."
+    },
+    {
+      "id": "heat_intolerance",
+      "label": "Heat intolerance",
+      "category": "General & systemic",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "Heat intolerance is not represented in the model's feature schema."
+    },
+    {
+      "id": "blurred_vision",
+      "label": "Blurred vision",
+      "category": "Eyes",
+      "aliases": [],
+      "searchTerms": [],
+      "supported": false,
+      "reason": "The model separates reduced vision, double vision and floaters; a distinct 'blurred vision' feature was not part of its training data."
+    }
+  ]
+}

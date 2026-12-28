@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../services/theme_service.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -146,10 +147,64 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
 
-                const SizedBox(height: 30),
+                const SizedBox(height: 24),
+
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Settings",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                Card(
+                  child: ValueListenableBuilder<ThemeMode>(
+                    valueListenable: ThemeService.instance.mode,
+                    builder: (context, mode, _) {
+                      final isLight = mode == ThemeMode.light;
+
+                      return SwitchListTile(
+                        secondary: Icon(
+                          isLight ? Icons.light_mode : Icons.dark_mode,
+                        ),
+                        title: const Text("Light mode"),
+                        subtitle: Text(
+                          isLight ? "Light theme is on" : "Dark theme is on",
+                        ),
+                        value: isLight,
+                        onChanged: (value) async {
+                          try {
+                            await ThemeService.instance.setLightMode(
+                              uid ?? "",
+                              value,
+                            );
+                          } catch (e) {
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    "Theme changed, but it could not be saved.",
+                                  ),
+                                ),
+                              );
+                            }
+                          }
+                        },
+                      );
+                    },
+                  ),
+                ),
+
+                const SizedBox(height: 24),
 
                 ElevatedButton.icon(
                   onPressed: () async {
+                    ThemeService.instance.reset();
                     await FirebaseAuth.instance.signOut();
 
                     if (context.mounted) {

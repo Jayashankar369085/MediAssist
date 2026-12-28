@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../services/medicine_service.dart';
 import 'reminder_screen.dart';
-class PrescriptionResultScreen extends StatefulWidget {
 
+class PrescriptionResultScreen extends StatefulWidget {
   final List<dynamic>? extractedMedicines;
+  final List<String>? rawLines;
 
   const PrescriptionResultScreen({
     super.key,
     this.extractedMedicines,
+    this.rawLines,
   });
 
   @override
@@ -18,110 +21,154 @@ class PrescriptionResultScreen extends StatefulWidget {
 
 class _PrescriptionResultScreenState
     extends State<PrescriptionResultScreen> {
-  final MedicineService _medicineService =
-      MedicineService();
+  final MedicineService _medicineService = MedicineService();
 
-  final List<Map<String, TextEditingController>>
-      medicines = [];
+  final List<Map<String, TextEditingController>> medicines = [];
+
+  static const List<String> _dosageUnits = [
+    'mg',
+    'mcg',
+    'g',
+    'ml',
+    'tablet',
+    'capsule',
+  ];
+
+  static const List<String> _durationUnits = [
+    'Days',
+    'Weeks',
+    'Months',
+  ];
 
   @override
-@override
-void initState() {
-  super.initState();
+  void initState() {
+    super.initState();
 
-  if (widget.extractedMedicines != null &&
-      widget.extractedMedicines!.isNotEmpty) {
+    final extracted = widget.extractedMedicines;
 
-    for (final medicine in widget.extractedMedicines!) {
+    if (extracted != null && extracted.isNotEmpty) {
+      for (final medicine in extracted) {
+        if (medicine is! Map) continue;
 
-      medicines.add({
-
-        'medicine': TextEditingController(
-          text: medicine['medicineName'] ?? '',
-        ),
-
-        'dosageValue': TextEditingController(
-          text: medicine['dosage'] == 0
-              ? ''
-              : medicine['dosage'].toString(),
-        ),
-
-        'dosageUnit': TextEditingController(
-          text: medicine['dosageUnit'] ?? 'mg',
-        ),
-
-        'morningFreq': TextEditingController(
-          text: (medicine['morning'] ?? 0).toString(),
-        ),
-
-        'afternoonFreq': TextEditingController(
-          text: (medicine['afternoon'] ?? 0).toString(),
-        ),
-
-        'nightFreq': TextEditingController(
-          text: (medicine['night'] ?? 0).toString(),
-        ),
-
-        'durationValue': TextEditingController(
-          text: medicine['duration'] == 0
-              ? ''
-              : medicine['duration'].toString(),
-        ),
-
-        'durationUnit': TextEditingController(
-          text: (medicine['durationUnit'] ?? 'Day')
-                  .toString()
-                  .startsWith('Day')
-              ? 'Days'
-              : 'Weeks',
-        ),
-
-      });
-
+        medicines.add({
+          'medicine': TextEditingController(
+            text: (medicine['medicineName'] ?? '').toString(),
+          ),
+          'dosageValue': TextEditingController(
+            text: _numberText(medicine['dosage']),
+          ),
+          'dosageUnit': TextEditingController(
+            text: _normalizeDosageUnit(medicine['dosageUnit']),
+          ),
+          'morningFreq': TextEditingController(
+            text: _freqText(medicine['morning']),
+          ),
+          'afternoonFreq': TextEditingController(
+            text: _freqText(medicine['afternoon']),
+          ),
+          'nightFreq': TextEditingController(
+            text: _freqText(medicine['night']),
+          ),
+          'durationValue': TextEditingController(
+            text: _numberText(medicine['duration']),
+          ),
+          'durationUnit': TextEditingController(
+            text: _normalizeDurationUnit(medicine['durationUnit']),
+          ),
+          'instructions': TextEditingController(
+            text: (medicine['instructions'] ?? '').toString(),
+          ),
+        });
+      }
     }
+
+    if (medicines.isEmpty) {
+      addMedicine();
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final medicine in medicines) {
+      for (final controller in medicine.values) {
+        controller.dispose();
+      }
+    }
+    super.dispose();
+  }
+
+  static String _numberText(dynamic value) {
+    if (value == null) return '';
+    if (value is num) {
+      if (value == 0) return '';
+      if (value == value.roundToDouble()) {
+        return value.toInt().toString();
+      }
+      return value.toString();
+    }
+    final text = value.toString().trim();
+    return text == '0' ? '' : text;
+  }
+
+  static String _freqText(dynamic value) {
+    final parsed = int.tryParse(value?.toString() ?? '') ?? 0;
+    if (parsed < 0) return '0';
+    if (parsed > 3) return '3';
+    return parsed.toString();
+  }
+
+  static String _normalizeDosageUnit(dynamic raw) {
+    final unit = (raw ?? 'mg').toString().trim().toLowerCase();
+    switch (unit) {
+      case 'gm':
+      case 'g':
+        return 'g';
+      case 'ug':
+      case 'µg':
+      case 'mcg':
+        return 'mcg';
+      case 'ml':
+        return 'ml';
+      case 'tablet':
+      case 'tab':
+        return 'tablet';
+      case 'capsule':
+      case 'cap':
+        return 'capsule';
+      case 'mg':
+        return 'mg';
+      default:
+        return 'mg';
+    }
+  }
+
+  static String _normalizeDurationUnit(dynamic raw) {
+    final unit = (raw ?? 'Day').toString().trim().toLowerCase();
+    if (unit.startsWith('month')) return 'Months';
+    if (unit.startsWith('week')) return 'Weeks';
+    return 'Days';
+  }
+
+  void addMedicine() {
+    medicines.add({
+      'medicine': TextEditingController(),
+      'dosageValue': TextEditingController(),
+      'dosageUnit': TextEditingController(text: 'mg'),
+      'morningFreq': TextEditingController(text: '0'),
+      'afternoonFreq': TextEditingController(text: '0'),
+      'nightFreq': TextEditingController(text: '0'),
+      'durationValue': TextEditingController(),
+      'durationUnit': TextEditingController(text: 'Days'),
+      'instructions': TextEditingController(),
+    });
 
     setState(() {});
   }
-  else {
-    addMedicine();
-  }
-}
-
-  void addMedicine() {
-  medicines.add({
-    'medicine': TextEditingController(),
-
-    'dosageValue': TextEditingController(),
-    'dosageUnit': TextEditingController(
-      text: 'mg',
-    ),
-
-    'morningFreq': TextEditingController(
-      text: '0',
-    ),
-    'afternoonFreq': TextEditingController(
-      text: '0',
-    ),
-    'nightFreq': TextEditingController(
-      text: '0',
-    ),
-
-    'durationValue':
-        TextEditingController(),
-
-    'durationUnit': TextEditingController(
-      text: 'Days',
-    ),
-  });
-
-  setState(() {});
-}
 
   void removeMedicine(int index) {
-    if (medicines.length == 1) return;
+    if (medicines.length <= 1) return;
 
-    medicines[index]
-        .forEach((key, controller) {
+    medicines[index].forEach((key, controller) {
       controller.dispose();
     });
 
@@ -130,443 +177,329 @@ void initState() {
     setState(() {});
   }
 
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
   Future<void> saveMedicines() async {
-    final user =
-        FirebaseAuth.instance.currentUser;
+    final user = FirebaseAuth.instance.currentUser;
 
-    if (user == null) return;
+    if (user == null) {
+      _showMessage('Please sign in again to save medicines.');
+      return;
+    }
 
-    for (var medicineData in medicines) {
-      final medicine =
-          medicineData['medicine']!
-              .text
-              .trim();
+    final pending = <Map<String, String>>[];
 
-      final dosage =
-    "${medicineData['dosageValue']!.text} "
-    "${medicineData['dosageUnit']!.text}";
+    for (var i = 0; i < medicines.length; i++) {
+      final medicineData = medicines[i];
 
-final frequency =
-    "${medicineData['morningFreq']!.text}-"
-    "${medicineData['afternoonFreq']!.text}-"
-    "${medicineData['nightFreq']!.text}";
+      final medicine = medicineData['medicine']!.text.trim();
+      final dosageValue = medicineData['dosageValue']!.text.trim();
+      final dosageUnit = medicineData['dosageUnit']!.text.trim();
+      final morning = medicineData['morningFreq']!.text.trim();
+      final afternoon = medicineData['afternoonFreq']!.text.trim();
+      final night = medicineData['nightFreq']!.text.trim();
+      final durationValue = medicineData['durationValue']!.text.trim();
+      final durationUnit = medicineData['durationUnit']!.text.trim();
+      final instructions = medicineData['instructions']!.text.trim();
 
-final duration =
-    "${medicineData['durationValue']!.text} "
-    "${medicineData['durationUnit']!.text}";
-
-      if (medicine.isEmpty ||
-          dosage.isEmpty ||
-          frequency.isEmpty ||
-          duration.isEmpty) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(
-          const SnackBar(
-            content: Text(
-              "Please fill all fields",
-            ),
-          ),
-        );
+      if (medicine.isEmpty) {
+        _showMessage('Medicine ${i + 1}: enter a medicine name.');
         return;
       }
 
-      await _medicineService.saveMedicine(
-        uid: user.uid,
-        medicine: medicine,
-        dosage: dosage,
-        frequency: frequency,
-        duration: duration,
-      );
+      final dosageNumber = int.tryParse(dosageValue);
+      if (dosageNumber == null || dosageNumber <= 0) {
+        _showMessage('Medicine ${i + 1}: enter a valid dosage number.');
+        return;
+      }
+
+      final durationNumber = int.tryParse(durationValue);
+      if (durationNumber == null || durationNumber <= 0) {
+        _showMessage('Medicine ${i + 1}: enter a valid duration.');
+        return;
+      }
+
+      pending.add({
+        'medicine': medicine,
+        'dosage': '$dosageNumber $dosageUnit',
+        'frequency': '$morning-$afternoon-$night',
+        'duration': '$durationNumber $durationUnit',
+        'instructions': instructions,
+      });
     }
 
-    if (!mounted) return;
+    try {
+      for (final item in pending) {
+        await _medicineService.saveMedicine(
+          uid: user.uid,
+          medicine: item['medicine']!,
+          dosage: item['dosage']!,
+          frequency: item['frequency']!,
+          duration: item['duration']!,
+          instructions: item['instructions']!,
+        );
+      }
 
-ScaffoldMessenger.of(context)
-    .showSnackBar(
-  const SnackBar(
-    content: Text(
-      "Medicines Saved Successfully",
-    ),
-  ),
-);
+      if (!mounted) return;
 
-await Future.delayed(
-  const Duration(seconds: 1),
-);
+      _showMessage('Medicines Saved Successfully');
 
-if (!mounted) return;
+      await Future.delayed(const Duration(seconds: 1));
 
-Navigator.push(
-  context,
-  MaterialPageRoute(
-    builder: (_) =>
-        const ReminderScreen(),
-  ),
-);
-}
+      if (!mounted) return;
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const ReminderScreen(),
+        ),
+      );
+    } catch (error) {
+      _showMessage('Could not save medicines: $error');
+    }
+  }
+
+  Widget _dropdown({
+    required String label,
+    required TextEditingController controller,
+    required List<String> items,
+  }) {
+    final current = controller.text;
+    final value = items.contains(current) ? current : items.first;
+
+    return DropdownButtonFormField<String>(
+      key: ValueKey('$label-$value'),
+      isExpanded: true,
+      initialValue: value,
+      decoration: InputDecoration(labelText: label),
+      items: items
+          .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+          .toList(),
+      onChanged: (selected) {
+        if (selected != null) {
+          controller.text = selected;
+        }
+      },
+    );
+  }
 
   Widget buildMedicineCard(
-  int index,
-  Map<String, TextEditingController>
-      medicineData,
-) {
-  return Card(
-    margin: const EdgeInsets.only(
-      bottom: 20,
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(16),
-
-      child: Column(
-        children: [
-
-          Row(
-            children: [
-
-              Text(
-                "Medicine ${index + 1}",
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight:
-                      FontWeight.bold,
+    int index,
+    Map<String, TextEditingController> medicineData,
+  ) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 20),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Text(
+                  "Medicine ${index + 1}",
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-
-              const Spacer(),
-
-              IconButton(
-                onPressed: () =>
-                    removeMedicine(index),
-                icon: const Icon(
-                  Icons.delete,
-                  color: Colors.red,
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 15),
-
-          TextField(
-            controller:
-                medicineData['medicine'],
-            decoration:
-                const InputDecoration(
-              labelText:
-                  "Medicine Name",
-              border:
-                  OutlineInputBorder(),
+                const Spacer(),
+                if (medicines.length > 1)
+                  IconButton(
+                    tooltip: 'Remove medicine',
+                    onPressed: () => removeMedicine(index),
+                    icon: const Icon(Icons.delete, color: Colors.red),
+                  ),
+              ],
             ),
-          ),
+            const SizedBox(height: 15),
+            TextField(
+              controller: medicineData['medicine'],
+              textCapitalization: TextCapitalization.characters,
+              decoration: const InputDecoration(
+                labelText: "Medicine Name",
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 15),
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    controller: medicineData['dosageValue'],
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: "Dosage",
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _dropdown(
+                    label: 'Unit',
+                    controller: medicineData['dosageUnit']!,
+                    items: _dosageUnits,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 15),
+            Row(
+              children: [
+                Expanded(
+                  child: _dropdown(
+                    label: 'Morning',
+                    controller: medicineData['morningFreq']!,
+                    items: const ['0', '1', '2', '3'],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _dropdown(
+                    label: 'Afternoon',
+                    controller: medicineData['afternoonFreq']!,
+                    items: const ['0', '1', '2', '3'],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _dropdown(
+                    label: 'Night',
+                    controller: medicineData['nightFreq']!,
+                    items: const ['0', '1', '2', '3'],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 15),
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    controller: medicineData['durationValue'],
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: "Duration",
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _dropdown(
+                    label: 'Duration unit',
+                    controller: medicineData['durationUnit']!,
+                    items: _durationUnits,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 15),
+            TextField(
+              controller: medicineData['instructions'],
+              decoration: const InputDecoration(
+                labelText: "Instructions (e.g. after food)",
+                border: OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
-          const SizedBox(height: 15),
+  Widget _scanNotice() {
+    final extracted = widget.extractedMedicines;
 
-          Row(
-            children: [
+    if (extracted != null && extracted.isNotEmpty) {
+      return const SizedBox.shrink();
+    }
 
-              Expanded(
-                flex: 2,
-                child: TextField(
-                  controller:
-                      medicineData[
-                          'dosageValue'],
-                  keyboardType:
-                      TextInputType.number,
-                  decoration:
-                      const InputDecoration(
-                    labelText:
-                        "Dosage",
-                    border:
-                        OutlineInputBorder(),
+    final lines = widget.rawLines ?? const <String>[];
+
+    return Card(
+      color: Colors.orange.withValues(alpha: 0.12),
+      child: ExpansionTile(
+        leading: const Icon(Icons.info_outline, color: Colors.orange),
+        title: const Text('No medicines were detected automatically'),
+        subtitle: Text(
+          lines.isEmpty
+              ? 'The scanner did not read any text. Add medicines manually below.'
+              : 'The scanner read ${lines.length} lines but could not match a medicine. '
+                  'Check the scanned text and add medicines below.',
+        ),
+        children: [
+          if (lines.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  lines.join('\n'),
+                  style: const TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 12,
+                    height: 1.4,
                   ),
                 ),
               ),
-
-              const SizedBox(width: 10),
-
-              Expanded(
-                child:
-                    DropdownButtonFormField<
-                        String>(
-                          isExpanded: true,
-                  value: medicineData[
-                          'dosageUnit']!
-                      .text,
-
-                  items: const [
-                    DropdownMenuItem(
-                        value: 'mg',
-                        child: Text(
-                            'mg')),
-                    DropdownMenuItem(
-                        value: 'g',
-                        child: Text(
-                            'g')),
-                    DropdownMenuItem(
-                        value: 'ml',
-                        child: Text(
-                            'ml')),
-                    DropdownMenuItem(
-                        value:
-                            'tablet',
-                        child: Text(
-                            'tablet')),
-                    DropdownMenuItem(
-                        value:
-                            'capsule',
-                        child: Text(
-                            'capsule')),
-                  ],
-
-                  onChanged: (value) {
-                    medicineData[
-                            'dosageUnit']!
-                        .text = value!;
-                  },
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 15),
-
-          Row(
-            children: [
-
-              Expanded(
-                child:
-                    DropdownButtonFormField<
-                        String>(isExpanded: true,
-                  value: medicineData[
-                          'morningFreq']!
-                      .text,
-
-                  decoration:
-                      const InputDecoration(
-                    labelText:
-                        "Morning",
-                  ),
-
-                  items: ['0', '1', '2', '3']
-                      .map(
-                        (e) =>
-                            DropdownMenuItem(
-                          value: e,
-                          child:
-                              Text(e),
-                        ),
-                      )
-                      .toList(),
-
-                  onChanged: (value) {
-                    medicineData[
-                            'morningFreq']!
-                        .text = value!;
-                  },
-                ),
-              ),
-
-              const SizedBox(width: 10),
-
-              Expanded(
-                child:
-                    DropdownButtonFormField<
-                        String>(isExpanded: true,
-                  value: medicineData[
-                          'afternoonFreq']!
-                      .text,
-
-                  decoration:
-                      const InputDecoration(
-                    labelText:
-                        "Afternoon",
-                  ),
-
-                  items: ['0', '1', '2', '3']
-                      .map(
-                        (e) =>
-                            DropdownMenuItem(
-                          value: e,
-                          child:
-                              Text(e),
-                        ),
-                      )
-                      .toList(),
-
-                  onChanged: (value) {
-                    medicineData[
-                            'afternoonFreq']!
-                        .text = value!;
-                  },
-                ),
-              ),
-
-              const SizedBox(width: 10),
-
-              Expanded(
-                child:
-                    DropdownButtonFormField<
-                        String>(isExpanded: true,
-                  value: medicineData[
-                          'nightFreq']!
-                      .text,
-
-                  decoration:
-                      const InputDecoration(
-                    labelText:
-                        "Night",
-                  ),
-
-                  items: ['0', '1', '2', '3']
-                      .map(
-                        (e) =>
-                            DropdownMenuItem(
-                          value: e,
-                          child:
-                              Text(e),
-                        ),
-                      )
-                      .toList(),
-
-                  onChanged: (value) {
-                    medicineData[
-                            'nightFreq']!
-                        .text = value!;
-                  },
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 15),
-
-          Row(
-            children: [
-
-              Expanded(
-                flex: 2,
-                child: TextField(
-                  controller:
-                      medicineData[
-                          'durationValue'],
-                  keyboardType:
-                      TextInputType.number,
-                  decoration:
-                      const InputDecoration(
-                    labelText:
-                        "Duration",
-                    border:
-                        OutlineInputBorder(),
-                  ),
-                ),
-              ),
-
-              const SizedBox(width: 10),
-
-              Expanded(
-                child:
-                    DropdownButtonFormField<
-                        String>(isExpanded: true,
-                  value: medicineData[
-                          'durationUnit']!
-                      .text,
-
-                  items: const [
-                    DropdownMenuItem(
-                        value: 'Days',
-                        child: Text(
-                            'Days')),
-                    DropdownMenuItem(
-                        value:
-                            'Weeks',
-                        child: Text(
-                            'Weeks')),
-                    DropdownMenuItem(
-                        value:
-                            'Months',
-                        child: Text(
-                            'Months')),
-                  ],
-
-                  onChanged: (value) {
-                    medicineData[
-                            'durationUnit']!
-                        .text = value!;
-                  },
-                ),
-              ),
-            ],
-          ),
+            ),
         ],
       ),
-    ),
-  );
-}
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "Prescription Review",
-        ),
+        title: const Text("Prescription Review"),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             const SizedBox(height: 10),
-
             const Text(
               "Review Medicine Details",
               style: TextStyle(
                 fontSize: 24,
-                fontWeight:
-                    FontWeight.bold,
+                fontWeight: FontWeight.bold,
               ),
             ),
-
-            const SizedBox(height: 20),
-
+            const SizedBox(height: 12),
+            _scanNotice(),
+            const SizedBox(height: 12),
             ...List.generate(
               medicines.length,
-              (index) =>
-                  buildMedicineCard(
-                index,
-                medicines[index],
-              ),
+              (index) => buildMedicineCard(index, medicines[index]),
             ),
-
             SizedBox(
               width: double.infinity,
               height: 55,
               child: ElevatedButton.icon(
                 onPressed: addMedicine,
-                icon: const Icon(
-                  Icons.add,
-                ),
-                label: const Text(
-                  "Add Another Medicine",
-                ),
+                icon: const Icon(Icons.add),
+                label: const Text("Add Another Medicine"),
               ),
             ),
-
             const SizedBox(height: 20),
-
             SizedBox(
               width: double.infinity,
               height: 55,
               child: ElevatedButton.icon(
                 onPressed: saveMedicines,
-                icon: const Icon(
-                  Icons.save,
-                ),
-                label: const Text(
-                  "Save All Medicines",
-                ),
+                icon: const Icon(Icons.save),
+                label: const Text("Save All Medicines"),
               ),
             ),
-
             const SizedBox(height: 30),
           ],
         ),

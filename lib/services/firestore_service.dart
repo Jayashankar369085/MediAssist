@@ -1,9 +1,9 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/appointment.dart';
 import '../models/doctor.dart';
 import '../models/notification_model.dart';
-
 import 'firestore_notification_service.dart';
 
 class FirestoreService {
@@ -12,8 +12,6 @@ class FirestoreService {
 
   // Book Appointment
   Future<void> bookAppointment(Appointment appointment) async {
-    // Check whether the selected doctor already has an appointment
-    // at the same date and time that is Pending or Approved.
     final existing = await _firestore
         .collection('appointments')
         .where('doctorId', isEqualTo: appointment.doctorId)
@@ -24,12 +22,11 @@ class FirestoreService {
 
     if (existing.docs.isNotEmpty) {
       throw Exception(
-        "This time slot is already booked. Please choose another time.",
+        'This time slot is already booked. Please choose another time.',
       );
     }
 
     final data = appointment.toMap();
-
     data['createdAt'] = FieldValue.serverTimestamp();
 
     await _firestore.collection('appointments').add(data);
@@ -37,9 +34,9 @@ class FirestoreService {
     await _notificationService.addNotification(
       AppNotification(
         userId: appointment.patientId,
-        title: "Appointment Booked",
+        title: 'Appointment Booked',
         message:
-            "Your appointment with Dr. ${appointment.doctorName} has been booked successfully.",
+            'Your appointment with Dr. ${appointment.doctorName} has been booked successfully.',
       ),
     );
   }
@@ -58,8 +55,8 @@ class FirestoreService {
     await _notificationService.addNotification(
       AppNotification(
         userId: patientId,
-        title: "Appointment Approved",
-        message: "Dr. $doctorName has approved your appointment.",
+        title: 'Appointment Approved',
+        message: 'Dr. $doctorName has approved your appointment.',
       ),
     );
   }
@@ -79,14 +76,56 @@ class FirestoreService {
     await _notificationService.addNotification(
       AppNotification(
         userId: patientId,
-        title: "Appointment Rejected",
-        message: "Dr. $doctorName rejected your appointment.\nReason: $remarks",
+        title: 'Appointment Rejected',
+        message: 'Dr. $doctorName rejected your appointment.\nReason: $remarks',
+      ),
+    );
+  }
+
+  // Mark Appointment as Completed
+  Future<void> completeAppointment(
+    String appointmentId,
+    String patientId,
+    String doctorName,
+  ) async {
+    final appointmentRef =
+        _firestore.collection('appointments').doc(appointmentId);
+
+    // Only an approved appointment should be completed.
+    await _firestore.runTransaction((transaction) async {
+      final snapshot = await transaction.get(appointmentRef);
+
+      if (!snapshot.exists) {
+        throw Exception('Appointment not found.');
+      }
+
+      final data = snapshot.data() as Map<String, dynamic>;
+
+      if (data['status'] != 'Approved') {
+        throw Exception('Only approved appointments can be completed.');
+      }
+
+      transaction.update(appointmentRef, {
+        'status': 'Completed',
+        'completedAt': FieldValue.serverTimestamp(),
+        'doctorRemarks': 'Consultation completed.',
+      });
+    });
+
+    await _notificationService.addNotification(
+      AppNotification(
+        userId: patientId,
+        title: 'Appointment Completed',
+        message: 'Your consultation with Dr. $doctorName has been completed.',
       ),
     );
   }
 
   // Cancel Appointment
-  Future<void> cancelAppointment(String appointmentId, String patientId) async {
+  Future<void> cancelAppointment(
+    String appointmentId,
+    String patientId,
+  ) async {
     await _firestore.collection('appointments').doc(appointmentId).update({
       'status': 'Cancelled',
       'doctorRemarks': 'Cancelled by patient',
@@ -95,33 +134,52 @@ class FirestoreService {
     await _notificationService.addNotification(
       AppNotification(
         userId: patientId,
-        title: "Appointment Cancelled",
-        message: "Your appointment has been cancelled successfully.",
+        title: 'Appointment Cancelled',
+        message: 'Your appointment has been cancelled successfully.',
       ),
     );
   }
 
-  // Submit Doctor Rating
   // Submit Doctor Rating
   Future<void> submitRating({
     required String doctorId,
     required String patientId,
     required String appointmentId,
     required int rating,
-    String review = "",
+    String review = '',
   }) async {
-    final ratingRef = _firestore
-        .collection('doctor_ratings')
-        .doc(appointmentId);
+    if (rating < 1 || rating > 5) {
+      throw Exception('Rating must be between 1 and 5.');
+    }
 
-    // Check if this appointment has already been rated
+    final appointmentRef =
+        _firestore.collection('appointments').doc(appointmentId);
+    final ratingRef =
+        _firestore.collection('doctor_ratings').doc(appointmentId);
+
     final existingRating = await ratingRef.get();
 
     if (existingRating.exists) {
-      throw Exception("You have already rated this appointment.");
+      throw Exception('You have already rated this appointment.');
     }
 
-    // Save rating
+    final appointmentSnapshot = await appointmentRef.get();
+
+    if (!appointmentSnapshot.exists) {
+      throw Exception('Appointment not found.');
+    }
+
+    final appointmentData = appointmentSnapshot.data()!;
+
+    if (appointmentData['doctorId'] != doctorId ||
+        appointmentData['patientId'] != patientId) {
+      throw Exception('Appointment details do not match.');
+    }
+
+    if (appointmentData['status'] != 'Completed') {
+      throw Exception('Only completed appointments can be rated.');
+    }
+
     await ratingRef.set({
       'doctorId': doctorId,
       'patientId': patientId,
@@ -131,7 +189,6 @@ class FirestoreService {
       'createdAt': FieldValue.serverTimestamp(),
     });
 
-    // Calculate doctor's average rating
     final ratingsSnapshot = await _firestore
         .collection('doctor_ratings')
         .where('doctorId', isEqualTo: doctorId)
@@ -139,23 +196,19 @@ class FirestoreService {
 
     double total = 0;
 
-    for (var doc in ratingsSnapshot.docs) {
+    for (final doc in ratingsSnapshot.docs) {
       total += (doc['rating'] as num).toDouble();
     }
 
     final totalRatings = ratingsSnapshot.docs.length;
     final average = totalRatings == 0 ? 0.0 : total / totalRatings;
 
-    // Update doctor document
     await _firestore.collection('users').doc(doctorId).update({
       'rating': average,
       'totalRatings': totalRatings,
     });
 
-    // Mark appointment as rated
-    await _firestore.collection('appointments').doc(appointmentId).update({
-      'isRated': true,
-    });
+    await appointmentRef.update({'isRated': true});
   }
 
   // Get Doctors

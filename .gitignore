@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local-only folders (separate projects, datasets and build outputs)
+/symptiq/
+/mediassist_ai_tf/
+/directory.txt
+/android/build/
+*.log
