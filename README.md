@@ -180,19 +180,33 @@ Notes:
 
 A ready-to-install Android APK is built by GitHub Actions.
 
-### Option 1: GitHub Releases (recommended)
+### One link for the latest APK
+
+Share this single link:
+
+**https://github.com/Jayashankar369085/MediAssist/releases/latest/download/MediAssist.apk**
+
+It always downloads the APK from the newest release. The link does not change when a new version is released.
+
+Install steps for the person who gets the link:
+1. Open the link on an Android phone. The APK file downloads.
+2. Open the downloaded file.
+3. Allow installation from the browser or file manager when asked.
+4. Open the MediAssist app.
+
+The file is about 80 MB. It is signed with the debug key. It is fine for review and testing. For the Play Store, add a release signing key.
+
+### Option 2: Manual download from Releases
 1. Open the **Releases** page of this repository.
 2. Open the latest release.
-3. Download `MediAssist-<version>.apk`.
+3. Download `MediAssist.apk` (or `MediAssist-<version>.apk`).
 4. Open the file on an Android phone and allow installation from the browser or file manager when asked.
 
-### Option 2: Actions artifacts
+### Option 3: Actions artifacts
 1. Open the **Actions** tab.
 2. Pick the latest run of **Build Android APK**.
 3. Download the **MediAssist-APK** artifact and unzip it.
 4. Install the APK on an Android phone.
-
-The APK is signed with the debug key. It is fine for review and testing. For the Play Store, add a release signing key.
 
 ---
 
@@ -267,7 +281,7 @@ What it does:
 3. Installs Flutter 3.44.4 (stable).
 4. Runs `flutter pub get` and `flutter build apk --release`.
 5. Uploads the APK as an artifact named **MediAssist-APK**.
-6. On a `v*` tag, it also creates a GitHub Release and attaches the APK.
+6. On a `v*` tag, it also creates a GitHub Release and attaches the APK as `MediAssist-<tag>.apk` and `MediAssist.apk`.
 
 ---
 
@@ -286,7 +300,7 @@ git push origin HEAD:main
 git push origin v1.0.1
 ```
 
-After a few minutes, the APK appears under **Releases** as `MediAssist-v1.0.1.apk`.
+After a few minutes, the APK appears under **Releases** as `MediAssist-v1.0.1.apk` and `MediAssist.apk`. The single link above then downloads the new file.
 
 ---
 

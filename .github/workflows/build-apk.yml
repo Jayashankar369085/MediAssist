@@ -40,6 +40,8 @@ jobs:
         run: |
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk "dist/MediAssist-${GITHUB_REF_NAME}.apk"
+          # Fixed name so the "latest download" link always works.
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/MediAssist.apk"
           ls -lh dist
 
       - name: Upload APK artifact
